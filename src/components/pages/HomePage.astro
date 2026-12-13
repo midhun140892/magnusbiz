@@ -1,0 +1,1016 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/translations";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<BaseLayout lang={lang}>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img src="/images/hero-facility.jpg" alt={t.meta.companyName} />
+      <div class="hero-overlay"></div>
+      <div class="hero-gold-glow" aria-hidden="true"></div>
+      <svg
+        class="dubai-skyline"
+        viewBox="0 0 1440 160"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="dubaiLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(212,175,55,0)" />
+            <stop offset="35%" stop-color="rgba(212,175,55,0.42)" />
+            <stop offset="50%" stop-color="rgba(255,255,255,0.55)" />
+            <stop offset="65%" stop-color="rgba(41,151,255,0.38)" />
+            <stop offset="100%" stop-color="rgba(212,175,55,0)" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 158H180V128H215V158H260V112H295V158H345V98L360 88L375 98V158H430V118H470V158H540V104H565V78L578 68L591 78V158H640V122H685V158H710V110H716V72H720V24L722 6L724 24V72H728V110H734V158H780V114H820V158H865V96H895V158H945V120H990V158H1045V106L1060 94L1075 106V158H1135V126H1180V158H1240V115H1280V158H1440"
+          stroke="url(#dubaiLine)"
+          stroke-width="1.25"
+        />
+      </svg>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <span class="eyebrow hero-eyebrow">{t.hero.eyebrow}</span>
+        <h1>{t.hero.title}</h1>
+        <p>{t.hero.subtitle}</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            {t.hero.ctaPrimary}
+          </a>
+          <a href="#divisions" class="btn btn-outline-light">
+            {t.hero.ctaSecondary}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        {t.hero.stats.map((stat) => (
+          <div class="stat-item">
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Divisions -->
+  <section class="section" id="divisions">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">{t.divisions.eyebrow}</span>
+        <h2>{t.divisions.title}</h2>
+        <p>{t.divisions.subtitle}</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="division-card reveal" style="--reveal-delay: 80ms;">
+          <div class="division-img">
+            <img
+              src="/images/oilfield-trading.jpg"
+              alt={t.divisions.trading.title}
+              loading="lazy"
+            />
+            <span class="division-badge">{t.divisions.trading.badge}</span>
+          </div>
+          <div class="division-body">
+            <h3>{t.divisions.trading.title}</h3>
+            <p>{t.divisions.trading.desc}</p>
+            <ul class="check-list">
+              {t.divisions.trading.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+            <a href="#trading" class="btn btn-outline-dark">
+              {t.divisions.trading.cta}
+            </a>
+          </div>
+        </article>
+
+        <article class="division-card reveal" style="--reveal-delay: 180ms;">
+          <div class="division-img">
+            <img
+              src="/images/steel-fabrication.jpg"
+              alt={t.divisions.fabrication.title}
+              loading="lazy"
+            />
+            <span class="division-badge">{t.divisions.fabrication.badge}</span>
+          </div>
+          <div class="division-body">
+            <h3>{t.divisions.fabrication.title}</h3>
+            <p>{t.divisions.fabrication.desc}</p>
+            <ul class="check-list">
+              {t.divisions.fabrication.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+            <a href="#fabrication" class="btn btn-outline-dark">
+              {t.divisions.fabrication.cta}
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oilfield Equipment Trading -->
+  <section class="section section-alt" id="trading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">{t.tradingPage.eyebrow}</span>
+        <h2>{t.tradingPage.title}</h2>
+        <p>{t.tradingPage.subtitle}</p>
+      </div>
+
+      <div class="grid-4">
+        {t.tradingPage.categories.map((cat, idx) => (
+          <article
+            class="card cat-card reveal"
+            style={`--reveal-delay: ${idx * 90}ms;`}
+          >
+            <div class="cat-top">
+              <span class="cat-code">{cat.code}</span>
+              <span class="cat-specs">{cat.specs}</span>
+            </div>
+            <h3>{cat.title}</h3>
+            <ul class="cat-list">
+              {cat.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stainless Steel Fabrication -->
+  <section class="section" id="fabrication">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">{t.fabricationPage.eyebrow}</span>
+        <h2>{t.fabricationPage.title}</h2>
+        <p>{t.fabricationPage.subtitle}</p>
+      </div>
+
+      <div class="grid-2">
+        {t.fabricationPage.capabilities.map((cap, idx) => (
+          <article
+            class="card cap-card reveal"
+            style={`--reveal-delay: ${idx * 80}ms;`}
+          >
+            <h3>{cap.title}</h3>
+            <p>{cap.desc}</p>
+            <div class="cap-metric">{cap.metrics}</div>
+          </article>
+        ))}
+      </div>
+
+      <div class="workflow-block">
+        <div class="grid-4">
+          {t.fabricationPage.workflow.map((w, idx) => (
+            <div
+              class="workflow-step reveal"
+              style={`--reveal-delay: ${idx * 90}ms;`}
+            >
+              <span class="step-num">{w.step}</span>
+              <div>
+                <h4 class="step-title">{w.title}</h4>
+                <p class="step-desc">{w.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality & Standards -->
+  <section class="section section-dark" id="quality">
+    <div class="container">
+      <div class="quality-grid">
+        <div class="reveal">
+          <span class="eyebrow" style="color: var(--accent-light);">
+            {t.qualityBanner.eyebrow}
+          </span>
+          <h2 class="quality-title">{t.qualityBanner.title}</h2>
+          <p class="quality-desc">{t.qualityBanner.desc}</p>
+        </div>
+        <div class="cert-grid">
+          {t.qualityBanner.certs.map((cert, idx) => (
+            <div
+              class="cert-pill reveal"
+              style={`--reveal-delay: ${idx * 60}ms;`}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span>{cert}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="spec-table-wrap reveal">
+        <table class="spec-table">
+          <tbody>
+            {t.qualityPage.tableRows.map((row) => (
+              <tr>
+                <th>{row.category}</th>
+                <td>{row.standard}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & RFQ -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">{t.contactPage.eyebrow}</span>
+        <h2>{t.contactPage.title}</h2>
+        <p>{t.contactPage.subtitle}</p>
+      </div>
+
+      <div class="coming-soon-card card reveal">
+        <span class="coming-soon-pill">{t.contactPage.comingSoonBadge}</span>
+        <h3>{t.contactPage.title}</h3>
+        <p>{t.contactPage.comingSoonDesc}</p>
+      </div>
+
+      <div class="contact-layout" hidden>
+        <div class="offices-col">
+          {t.contactPage.offices.map((office, idx) => (
+            <div
+              class="card office-card reveal"
+              style={`--reveal-delay: ${idx * 100}ms;`}
+            >
+              <h3>{office.city}</h3>
+              <p class="office-addr">{office.address}</p>
+              <div class="office-meta">
+                <a href={`tel:${office.phone.replace(/\s+/g, "")}`} dir="ltr">
+                  {office.phone}
+                </a>
+                <a href={`mailto:${office.email}`}>{office.email}</a>
+                <span class="office-hours">{office.hours}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="card form-card reveal" style="--reveal-delay: 140ms;">
+          <h3>{t.contactPage.form.title}</h3>
+          <form id="rfq-form" class="rfq-form">
+            <div class="form-row">
+              <label>
+                <span>{t.contactPage.form.name}</span>
+                <input type="text" required />
+              </label>
+              <label>
+                <span>{t.contactPage.form.company}</span>
+                <input type="text" required />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>{t.contactPage.form.email}</span>
+                <input type="email" required />
+              </label>
+              <label>
+                <span>{t.contactPage.form.phone}</span>
+                <input type="tel" dir="ltr" required />
+              </label>
+            </div>
+            <label>
+              <span>{t.contactPage.form.division}</span>
+              <select>
+                {t.contactPage.form.divisionOptions.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>{t.contactPage.form.message}</span>
+              <textarea rows="4" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">
+              {t.contactPage.form.submit}
+            </button>
+          </form>
+          <div id="rfq-success" class="rfq-success" hidden>
+            <strong>{t.contactPage.form.successTitle}</strong>
+            <p>{t.contactPage.form.successMsg}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("rfq-form") as HTMLFormElement | null;
+  const success = document.getElementById("rfq-success");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.hidden = true;
+    if (success) success.hidden = false;
+  });
+
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    background: #000000;
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.48;
+    animation: heroDrift 18s ease-in-out infinite alternate;
+  }
+
+  .hero-gold-glow {
+    position: absolute;
+    inset-inline: 10%;
+    bottom: -60px;
+    height: 220px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(212, 175, 55, 0.18) 0%,
+      rgba(0, 113, 227, 0.08) 45%,
+      transparent 75%
+    );
+    filter: blur(32px);
+    pointer-events: none;
+    animation: dubaiGlow 9s ease-in-out infinite alternate;
+  }
+
+  .dubai-skyline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    pointer-events: none;
+    opacity: 0.85;
+    animation: skylineFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.62) 55%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+  }
+
+  html[dir="rtl"] .hero-overlay {
+    background: linear-gradient(
+      270deg,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.62) 55%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-block: 4.5rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .hero-copy {
+    max-width: 660px;
+    animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-eyebrow {
+    color: var(--accent-light);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+
+  .hero-copy p {
+    font-size: 1.12rem;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0 0 1.85rem;
+    max-width: 540px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    animation: heroRise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  }
+
+  @keyframes heroRise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroDrift {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes dubaiGlow {
+    from {
+      opacity: 0.65;
+      transform: translateX(-3%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(3%);
+    }
+  }
+
+  @keyframes skylineFade {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 0.85;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg img,
+    .hero-gold-glow,
+    .dubai-skyline,
+    .hero-copy,
+    .hero-stats {
+      animation: none;
+    }
+  }
+
+  .stat-item strong {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .stat-item span {
+    font-size: 0.84rem;
+    color: #a1a1a6;
+  }
+
+  /* Divisions */
+  .division-card {
+    background: var(--white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .division-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .division-img {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: var(--bg-dark);
+  }
+
+  .division-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  .division-card:hover .division-img img {
+    transform: scale(1.03);
+  }
+
+  .division-badge {
+    position: absolute;
+    top: 1rem;
+    inset-inline-start: 1rem;
+    background: rgba(29, 29, 31, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .division-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .division-body h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .division-body p {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .check-list li {
+    position: relative;
+    padding-inline-start: 1.15rem;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .check-list li::before {
+    content: "•";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Trading Catalog */
+  .cat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .cat-code {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .cat-specs {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-tertiary);
+  }
+
+  .cat-card h3 {
+    margin: 0 0 0.85rem;
+    font-size: 1.12rem;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .cat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .cat-list li {
+    position: relative;
+    padding-inline-start: 1.05rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+  }
+
+  .cat-list li::before {
+    content: "•";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--accent);
+  }
+
+  /* Fabrication & Workflow */
+  .cap-card {
+    background: var(--bg-surface);
+    border: none;
+    box-shadow: none;
+  }
+
+  .cap-card:hover {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cap-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.18rem;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  .cap-card p {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+
+  .cap-metric {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--white);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .workflow-block {
+    margin-top: 2.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .workflow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .step-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    margin: 0 0 0.2rem;
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+
+  .step-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  /* Quality & Standards */
+  .quality-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .quality-title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    letter-spacing: -0.025em;
+    margin: 0 0 0.75rem;
+    color: var(--white);
+  }
+
+  .quality-desc {
+    color: #a1a1a6;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .cert-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-dark-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--white);
+  }
+
+  .cert-pill svg {
+    color: var(--accent-light);
+    flex-shrink: 0;
+  }
+
+  .spec-table-wrap {
+    margin-top: 2.75rem;
+    background: var(--bg-dark-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 1rem 1.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+  }
+
+  .spec-table tr:last-child th,
+  .spec-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .spec-table th {
+    width: 28%;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .spec-table td {
+    color: #a1a1a6;
+  }
+
+  .coming-soon-card {
+    max-width: 600px;
+    margin-inline: auto;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .coming-soon-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1rem;
+  }
+
+  .coming-soon-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .coming-soon-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+  }
+
+  /* Contact & RFQ */
+  .contact-layout[hidden] {
+    display: none;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .offices-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .office-card h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.08rem;
+    color: var(--text-primary);
+  }
+
+  .office-addr {
+    margin: 0 0 0.85rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .office-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .office-meta a:hover {
+    color: var(--accent);
+  }
+
+  .office-hours {
+    font-weight: 400;
+    color: var(--text-tertiary);
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+  }
+
+  .form-card h3 {
+    margin: 0 0 1.25rem;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+  }
+
+  .rfq-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  label span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.68rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    background: var(--white);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .rfq-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .rfq-success p {
+    margin: 0.35rem 0 0;
+  }
+
+  @media (max-width: 900px) {
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quality-grid,
+    .contact-layout,
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cert-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

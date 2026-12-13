@@ -1,0 +1,226 @@
+---
+import { getAlternateUrl, getLocalePath, getTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const currentPath = Astro.url.pathname;
+const targetLang: Lang = lang === 'en' ? 'ar' : 'en';
+const switchUrl = getAlternateUrl(currentPath, targetLang);
+
+const navItems = [
+  { label: t.nav.home, href: '#top' },
+  { label: t.nav.trading, href: '#trading' },
+  { label: t.nav.fabrication, href: '#fabrication' },
+  { label: t.nav.quality, href: '#quality' },
+  { label: t.nav.contact, href: '#contact' },
+];
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href={getLocalePath(lang, '')} class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#1d1d1f" />
+          <path d="M8 25.5V10.5H12.2L18 19.2L23.8 10.5H28V25.5H24.2V16.5L18.8 24.2H17.2L11.8 16.5V25.5H8Z" fill="#ffffff" />
+          <rect x="8" y="27.5" width="20" height="2" rx="1" fill="#0071e3" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>{t.meta.shortName}</strong>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      {
+        navItems.map((item) => (
+          <a href={item.href} class="nav-link">
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <a href={switchUrl} class="lang-switch" hreflang={targetLang}>
+        <span>{t.nav.switchLang}</span>
+      </a>
+      <a href="#contact" class="btn btn-primary btn-sm">
+        {t.nav.getQuote}
+      </a>
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="container mobile-drawer-inner">
+      {
+        navItems.map((item) => (
+          <a href={item.href} class="mobile-link">
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+        {t.nav.getQuote}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  btn?.addEventListener('click', () => {
+    const isOpen = drawer?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 60px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .brand-mark svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-text strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav-link {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text-primary);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-surface);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .lang-switch:hover {
+    color: var(--text-primary);
+    background: #e8e8ed;
+  }
+
+  .btn-sm {
+    padding: 0.42rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 0.4rem;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    display: none;
+    border-top: 1px solid var(--border-hairline);
+    background: rgba(255, 255, 255, 0.96);
+    padding-block: 1rem 1.5rem;
+  }
+
+  .mobile-drawer.open {
+    display: block;
+  }
+
+  .mobile-drawer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-link {
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .mobile-link:hover {
+    background: var(--bg-surface);
+  }
+
+  @media (max-width: 860px) {
+    .main-nav,
+    .nav-actions .btn-sm {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+    }
+  }
+</style>
