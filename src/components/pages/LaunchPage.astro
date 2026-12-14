@@ -12,7 +12,6 @@ const t = getTranslations(lang);
 const dir = lang === "ar" ? "rtl" : "ltr";
 const targetLang: Lang = lang === "en" ? "ar" : "en";
 const switchUrl = getAlternateUrl(Astro.url.pathname, targetLang);
-const launchTargetIso = "2026-12-14T22:18:08+11:00";
 ---
 
 <!doctype html>
@@ -87,36 +86,6 @@ const launchTargetIso = "2026-12-14T22:18:08+11:00";
         <h1>{t.launch.title}</h1>
         <p class="launch-sub">{t.launch.subtitle}</p>
 
-        <div
-          id="countdown"
-          class="countdown-grid"
-          data-target={launchTargetIso}
-          data-live={t.launch.liveMessage}
-          dir="ltr"
-        >
-          <div class="time-box">
-            <strong id="cd-hours">07</strong>
-            <span>{t.launch.hours}</span>
-          </div>
-          <div class="time-sep" aria-hidden="true">
-            :
-          </div>
-          <div class="time-box">
-            <strong id="cd-minutes">00</strong>
-            <span>{t.launch.minutes}</span>
-          </div>
-          <div class="time-sep" aria-hidden="true">
-            :
-          </div>
-          <div class="time-box">
-            <strong id="cd-seconds">00</strong>
-            <span>{t.launch.seconds}</span>
-          </div>
-        </div>
-
-        <p id="cd-live" class="live-msg" hidden>
-          {t.launch.liveMessage}
-        </p>
       </section>
     </main>
 
@@ -126,46 +95,6 @@ const launchTargetIso = "2026-12-14T22:18:08+11:00";
         <span>{t.footer.madeIn}</span>
       </div>
     </footer>
-
-    <script>
-      const root = document.getElementById("countdown");
-      const hoursEl = document.getElementById("cd-hours");
-      const minsEl = document.getElementById("cd-minutes");
-      const secsEl = document.getElementById("cd-seconds");
-      const liveEl = document.getElementById("cd-live");
-
-      const targetAttr = root?.getAttribute("data-target");
-      const targetTime = targetAttr
-        ? new Date(targetAttr).getTime()
-        : Date.now() + 7 * 3600 * 1000;
-
-      const pad = (n: number) => String(n).padStart(2, "0");
-
-      const tick = () => {
-        const diff = targetTime - Date.now();
-        if (diff <= 0) {
-          if (hoursEl) hoursEl.textContent = "00";
-          if (minsEl) minsEl.textContent = "00";
-          if (secsEl) secsEl.textContent = "00";
-          if (liveEl) liveEl.hidden = false;
-          return true;
-        }
-        const totalSeconds = Math.floor(diff / 1000);
-        const h = Math.floor(totalSeconds / 3600);
-        const m = Math.floor((totalSeconds % 3600) / 60);
-        const s = totalSeconds % 60;
-        if (hoursEl) hoursEl.textContent = pad(h);
-        if (minsEl) minsEl.textContent = pad(m);
-        if (secsEl) secsEl.textContent = pad(s);
-        return false;
-      };
-
-      if (!tick()) {
-        const timer = setInterval(() => {
-          if (tick()) clearInterval(timer);
-        }, 1000);
-      }
-    </script>
   </body>
 </html>
 
