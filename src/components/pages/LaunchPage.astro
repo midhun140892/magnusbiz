@@ -1,7 +1,7 @@
 ---
-import { getAlternateUrl, getTranslations } from '../../i18n/utils';
-import type { Lang } from '../../i18n/translations';
-import '../../styles/global.css';
+import { getAlternateUrl, getTranslations } from "../../i18n/utils";
+import type { Lang } from "../../i18n/translations";
+import "../../styles/global.css";
 
 interface Props {
   lang: Lang;
@@ -9,10 +9,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
-const dir = lang === 'ar' ? 'rtl' : 'ltr';
-const targetLang: Lang = lang === 'en' ? 'ar' : 'en';
+const dir = lang === "ar" ? "rtl" : "ltr";
+const targetLang: Lang = lang === "en" ? "ar" : "en";
 const switchUrl = getAlternateUrl(Astro.url.pathname, targetLang);
-const launchTargetIso = '2026-12-14T22:18:08+11:00';
+const launchTargetIso = "2026-12-14T22:18:08+11:00";
 ---
 
 <!doctype html>
@@ -34,14 +34,11 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     <header class="launch-header">
       <div class="container launch-nav">
         <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="36" height="36" rx="8" fill="#1d1d1f" />
-              <path d="M8 25.5V10.5H12.2L18 19.2L23.8 10.5H28V25.5H24.2V16.5L18.8 24.2H17.2L11.8 16.5V25.5H8Z" fill="#ffffff" />
-              <rect x="8" y="27.5" width="20" height="2" rx="1" fill="#0071e3" />
-            </svg>
-          </div>
-          <strong>{t.meta.shortName}</strong>
+          <img
+            src="/images/brand-logo.png"
+            alt={t.meta.companyName}
+            class="brand-logo"
+          />
         </div>
 
         <a href={switchUrl} class="lang-switch" hreflang={targetLang}>
@@ -63,12 +60,18 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="dubaiLineLaunch" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(212,175,55,0)" />
-              <stop offset="35%" stop-color="rgba(212,175,55,0.45)" />
-              <stop offset="50%" stop-color="rgba(255,255,255,0.6)" />
-              <stop offset="65%" stop-color="rgba(41,151,255,0.42)" />
-              <stop offset="100%" stop-color="rgba(212,175,55,0)" />
+            <linearGradient
+              id="dubaiLineLaunch"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="0%"
+            >
+              <stop offset="0%" stop-color="rgba(0,87,184,0)" />
+              <stop offset="30%" stop-color="rgba(43,140,255,0.55)" />
+              <stop offset="50%" stop-color="rgba(255,255,255,0.65)" />
+              <stop offset="70%" stop-color="rgba(217,37,29,0.55)" />
+              <stop offset="100%" stop-color="rgba(217,37,29,0)" />
             </linearGradient>
           </defs>
           <path
@@ -95,19 +98,25 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
             <strong id="cd-hours">07</strong>
             <span>{t.launch.hours}</span>
           </div>
-          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-sep" aria-hidden="true">
+            :
+          </div>
           <div class="time-box">
             <strong id="cd-minutes">00</strong>
             <span>{t.launch.minutes}</span>
           </div>
-          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-sep" aria-hidden="true">
+            :
+          </div>
           <div class="time-box">
             <strong id="cd-seconds">00</strong>
             <span>{t.launch.seconds}</span>
           </div>
         </div>
 
-        <p id="cd-live" class="live-msg" hidden>{t.launch.liveMessage}</p>
+        <p id="cd-live" class="live-msg" hidden>
+          {t.launch.liveMessage}
+        </p>
       </section>
     </main>
 
@@ -119,23 +128,25 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     </footer>
 
     <script>
-      const root = document.getElementById('countdown');
-      const hoursEl = document.getElementById('cd-hours');
-      const minsEl = document.getElementById('cd-minutes');
-      const secsEl = document.getElementById('cd-seconds');
-      const liveEl = document.getElementById('cd-live');
+      const root = document.getElementById("countdown");
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl = document.getElementById("cd-minutes");
+      const secsEl = document.getElementById("cd-seconds");
+      const liveEl = document.getElementById("cd-live");
 
-      const targetAttr = root?.getAttribute('data-target');
-      const targetTime = targetAttr ? new Date(targetAttr).getTime() : Date.now() + 7 * 3600 * 1000;
+      const targetAttr = root?.getAttribute("data-target");
+      const targetTime = targetAttr
+        ? new Date(targetAttr).getTime()
+        : Date.now() + 7 * 3600 * 1000;
 
-      const pad = (n: number) => String(n).padStart(2, '0');
+      const pad = (n: number) => String(n).padStart(2, "0");
 
       const tick = () => {
         const diff = targetTime - Date.now();
         if (diff <= 0) {
-          if (hoursEl) hoursEl.textContent = '00';
-          if (minsEl) minsEl.textContent = '00';
-          if (secsEl) secsEl.textContent = '00';
+          if (hoursEl) hoursEl.textContent = "00";
+          if (minsEl) minsEl.textContent = "00";
+          if (secsEl) secsEl.textContent = "00";
           if (liveEl) liveEl.hidden = false;
           return true;
         }
@@ -163,7 +174,7 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: #000000;
+    background: #060a14;
     color: var(--white);
   }
 
@@ -173,14 +184,21 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     left: 0;
     right: 0;
     z-index: 20;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(6, 10, 20, 0.78);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .launch-header::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, #0057b8 0%, #2b8cff 65%, #d9251d 100%);
   }
 
   .launch-nav {
-    height: 60px;
+    height: 70px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -192,33 +210,28 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     gap: 0.65rem;
   }
 
-  .brand-mark svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  .brand strong {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--white);
+  .brand-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
   }
 
   .lang-switch {
     display: inline-flex;
     align-items: center;
-    padding: 0.38rem 0.8rem;
+    padding: 0.4rem 0.85rem;
     border-radius: var(--radius-pill);
     font-size: 0.82rem;
-    font-weight: 500;
+    font-weight: 600;
     color: #e5e5ea;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    transition: background-color 0.15s ease;
+    background: rgba(0, 87, 184, 0.22);
+    border: 1px solid rgba(43, 140, 255, 0.35);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
   .lang-switch:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(0, 87, 184, 0.36);
+    border-color: var(--accent-light);
   }
 
   .launch-main {
@@ -249,23 +262,23 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     inset: 0;
     background: radial-gradient(
       circle at 50% 40%,
-      rgba(0, 0, 0, 0.45) 0%,
-      rgba(0, 0, 0, 0.9) 85%
+      rgba(6, 10, 20, 0.48) 0%,
+      rgba(6, 10, 20, 0.92) 85%
     );
   }
 
   .launch-gold-glow {
     position: absolute;
-    inset-inline: 15%;
+    inset-inline: 12%;
     bottom: -60px;
-    height: 220px;
+    height: 240px;
     background: radial-gradient(
-      ellipse at center,
-      rgba(212, 175, 55, 0.22) 0%,
-      rgba(0, 113, 227, 0.1) 45%,
-      transparent 75%
+      ellipse at 35% 50%,
+      rgba(0, 87, 184, 0.32) 0%,
+      rgba(217, 37, 29, 0.18) 55%,
+      transparent 78%
     );
-    filter: blur(36px);
+    filter: blur(38px);
     pointer-events: none;
   }
 
@@ -291,12 +304,12 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     display: inline-block;
     padding: 0.35rem 0.95rem;
     border-radius: var(--radius-pill);
-    background: rgba(0, 113, 227, 0.18);
-    border: 1px solid rgba(41, 151, 255, 0.35);
+    background: rgba(217, 37, 29, 0.16);
+    border: 1px solid rgba(217, 37, 29, 0.45);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: var(--accent-light);
+    color: #ff6b63;
     margin-bottom: 1.25rem;
   }
 
@@ -320,8 +333,9 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
     align-items: center;
     gap: 0.85rem;
     padding: 1.25rem 1.75rem;
-    background: rgba(29, 29, 31, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(12, 19, 36, 0.78);
+    border: 1px solid rgba(43, 140, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     border-radius: var(--radius-lg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -355,7 +369,7 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
   .time-sep {
     font-size: 2rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.3);
+    color: var(--brand-red);
     margin-top: -1.1rem;
   }
 
@@ -369,8 +383,8 @@ const launchTargetIso = '2026-12-14T22:18:08+11:00';
   .launch-footer {
     position: relative;
     z-index: 2;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(0, 0, 0, 0.85);
+    border-top: 1px solid rgba(43, 140, 255, 0.16);
+    background: rgba(6, 10, 20, 0.9);
     padding-block: 1.1rem;
     font-size: 0.8rem;
     color: #86868b;

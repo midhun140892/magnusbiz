@@ -6,10 +6,12 @@
   --text-primary: #1d1d1f;
   --text-secondary: #6e6e73;
   --text-tertiary: #86868b;
-  --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --accent-light: #2997ff;
-  --accent-soft: rgba(0, 113, 227, 0.09);
+  --accent: #0057b8;
+  --accent-hover: #004494;
+  --accent-light: #2b8cff;
+  --accent-soft: rgba(0, 87, 184, 0.09);
+  --brand-red: #d9251d;
+  --brand-red-soft: rgba(217, 37, 29, 0.1);
   --border-hairline: rgba(0, 0, 0, 0.08);
   --border-strong: #d2d2d7;
   --white: #ffffff;

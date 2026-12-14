@@ -1,6 +1,6 @@
 ---
-import { getAlternateUrl, getLocalePath, getTranslations } from '../i18n/utils';
-import type { Lang } from '../i18n/translations';
+import { getAlternateUrl, getLocalePath, getTranslations } from "../i18n/utils";
+import type { Lang } from "../i18n/translations";
 
 interface Props {
   lang: Lang;
@@ -9,41 +9,34 @@ interface Props {
 const { lang } = Astro.props;
 const t = getTranslations(lang);
 const currentPath = Astro.url.pathname;
-const targetLang: Lang = lang === 'en' ? 'ar' : 'en';
+const targetLang: Lang = lang === "en" ? "ar" : "en";
 const switchUrl = getAlternateUrl(currentPath, targetLang);
 
 const navItems = [
-  { label: t.nav.home, href: '#top' },
-  { label: t.nav.trading, href: '#trading' },
-  { label: t.nav.fabrication, href: '#fabrication' },
-  { label: t.nav.quality, href: '#quality' },
-  { label: t.nav.contact, href: '#contact' },
+  { label: t.nav.home, href: "#top" },
+  { label: t.nav.trading, href: "#trading" },
+  { label: t.nav.fabrication, href: "#fabrication" },
+  { label: t.nav.quality, href: "#quality" },
+  { label: t.nav.contact, href: "#contact" },
 ];
 ---
 
 <header class="site-header">
   <div class="container nav-inner">
-    <a href={getLocalePath(lang, '')} class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="36" height="36" rx="8" fill="#1d1d1f" />
-          <path d="M8 25.5V10.5H12.2L18 19.2L23.8 10.5H28V25.5H24.2V16.5L18.8 24.2H17.2L11.8 16.5V25.5H8Z" fill="#ffffff" />
-          <rect x="8" y="27.5" width="20" height="2" rx="1" fill="#0071e3" />
-        </svg>
-      </div>
-      <div class="brand-text">
-        <strong>{t.meta.shortName}</strong>
-      </div>
+    <a href={getLocalePath(lang, "")} class="brand">
+      <img
+        src="/images/brand-logo.png"
+        alt={t.meta.companyName}
+        class="brand-logo"
+      />
     </a>
 
     <nav class="main-nav" aria-label="Primary">
-      {
-        navItems.map((item) => (
-          <a href={item.href} class="nav-link">
-            {item.label}
-          </a>
-        ))
-      }
+      {navItems.map((item) => (
+        <a href={item.href} class="nav-link">
+          {item.label}
+        </a>
+      ))}
     </nav>
 
     <div class="nav-actions">
@@ -53,8 +46,20 @@ const navItems = [
       <a href="#contact" class="btn btn-primary btn-sm">
         {t.nav.getQuote}
       </a>
-      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button
+        class="mobile-toggle"
+        id="mobile-menu-btn"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
@@ -63,14 +68,16 @@ const navItems = [
 
   <div class="mobile-drawer" id="mobile-drawer">
     <div class="container mobile-drawer-inner">
-      {
-        navItems.map((item) => (
-          <a href={item.href} class="mobile-link">
-            {item.label}
-          </a>
-        ))
-      }
-      <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+      {navItems.map((item) => (
+        <a href={item.href} class="mobile-link">
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="#contact"
+        class="btn btn-primary"
+        style="width: 100%; margin-top: 0.5rem;"
+      >
         {t.nav.getQuote}
       </a>
     </div>
@@ -78,16 +85,16 @@ const navItems = [
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const drawer = document.getElementById('mobile-drawer');
-  btn?.addEventListener('click', () => {
-    const isOpen = drawer?.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  const btn = document.getElementById("mobile-menu-btn");
+  const drawer = document.getElementById("mobile-drawer");
+  btn?.addEventListener("click", () => {
+    const isOpen = drawer?.classList.toggle("open");
+    btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
   });
-  drawer?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      drawer.classList.remove('open');
-      btn?.setAttribute('aria-expanded', 'false');
+  drawer?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      drawer.classList.remove("open");
+      btn?.setAttribute("aria-expanded", "false");
     });
   });
 </script>
@@ -118,16 +125,10 @@ const navItems = [
     flex-shrink: 0;
   }
 
-  .brand-mark svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  .brand-text strong {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
+  .brand-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
   }
 
   .main-nav {
@@ -162,7 +163,9 @@ const navItems = [
     font-weight: 500;
     color: var(--text-secondary);
     background: var(--bg-surface);
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
   }
 
   .lang-switch:hover {
