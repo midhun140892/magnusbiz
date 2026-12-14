@@ -170,6 +170,15 @@ export const translations = {
         successMsg: 'Thank you. Our Abu Dhabi desk will respond shortly.',
       },
     },
+    launch: {
+      badge: 'Launching Soon',
+      title: 'MagnusBiz Is Launching Soon',
+      subtitle: 'Oilfield Equipment Trading & Stainless Steel Fabrication — UAE',
+      hours: 'Hours',
+      minutes: 'Minutes',
+      seconds: 'Seconds',
+      liveMessage: 'We are live now.',
+    },
     footer: {
       about: 'API oilfield equipment trading and ASME stainless steel fabrication in the UAE.',
       quickLinks: 'Links',
@@ -343,6 +352,15 @@ export const translations = {
         successTitle: 'تم استلام طلبك',
         successMsg: 'شكراً لتواصلك. سيرد عليك فريقنا في أبوظبي قريباً.',
       },
+    },
+    launch: {
+      badge: 'الإطلاق قريباً',
+      title: 'ماجنوس بيز — الإطلاق قريباً',
+      subtitle: 'تجارة معدات الحقول النفطية وتصنيع الستانلس ستيل — الإمارات',
+      hours: 'ساعة',
+      minutes: 'دقيقة',
+      seconds: 'ثانية',
+      liveMessage: 'تم الإطلاق الآن.',
     },
     footer: {
       about: 'تجارة معدات الحقول النفطية وفق API وتصنيع الستانلس ستيل وفق ASME في الإمارات.',
