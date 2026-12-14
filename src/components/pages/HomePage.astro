@@ -249,80 +249,99 @@ const t = getTranslations(lang);
   <!-- Contact & RFQ -->
   <section class="section section-alt" id="contact">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header centered reveal">
         <span class="eyebrow">{t.contactPage.eyebrow}</span>
         <h2>{t.contactPage.title}</h2>
         <p>{t.contactPage.subtitle}</p>
       </div>
 
-      <div class="coming-soon-card card reveal">
-        <span class="coming-soon-pill">{t.contactPage.comingSoonBadge}</span>
-        <h3>{t.contactPage.title}</h3>
-        <p>{t.contactPage.comingSoonDesc}</p>
-      </div>
+      <div class="contact-single">
+        <div class="wa-card reveal">
+          <div class="wa-card-accent" aria-hidden="true"></div>
 
-      <div class="contact-layout" hidden>
-        <div class="offices-col">
-          {t.contactPage.offices.map((office, idx) => (
-            <div
-              class="card office-card reveal"
-              style={`--reveal-delay: ${idx * 100}ms;`}
-            >
-              <h3>{office.city}</h3>
-              <p class="office-addr">{office.address}</p>
-              <div class="office-meta">
-                <a href={`tel:${office.phone.replace(/\s+/g, "")}`} dir="ltr">
-                  {office.phone}
-                </a>
-                <a href={`mailto:${office.email}`}>{office.email}</a>
-                <span class="office-hours">{office.hours}</span>
+          <div class="wa-card-body">
+            <div class="wa-card-top">
+              <div class="contact-lead">
+                <h3>{t.contactPage.contactPerson.name}</h3>
+                <span>{t.contactPage.contactPerson.role} · {t.contactPage.contactPerson.company}</span>
               </div>
+              <span
+                id="wa-status"
+                class="wa-status"
+                data-online={t.contactPage.whatsappOnline}
+                data-offline={t.contactPage.whatsappOffline}
+                data-uae={t.contactPage.uaeTimeSuffix}
+              >
+                <span class="wa-dot" aria-hidden="true"></span>
+                <span id="wa-status-text">{t.contactPage.whatsappOnline}</span>
+              </span>
             </div>
-          ))}
-        </div>
 
-        <div class="card form-card reveal" style="--reveal-delay: 140ms;">
-          <h3>{t.contactPage.form.title}</h3>
-          <form id="rfq-form" class="rfq-form">
-            <div class="form-row">
-              <label>
-                <span>{t.contactPage.form.name}</span>
-                <input type="text" required />
-              </label>
-              <label>
-                <span>{t.contactPage.form.company}</span>
-                <input type="text" required />
-              </label>
-            </div>
-            <div class="form-row">
-              <label>
-                <span>{t.contactPage.form.email}</span>
-                <input type="email" required />
-              </label>
-              <label>
-                <span>{t.contactPage.form.phone}</span>
-                <input type="tel" dir="ltr" required />
-              </label>
-            </div>
-            <label>
-              <span>{t.contactPage.form.division}</span>
-              <select>
-                {t.contactPage.form.divisionOptions.map((opt) => (
-                  <option value={opt}>{opt}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <span>{t.contactPage.form.message}</span>
-              <textarea rows="4" required></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary">
-              {t.contactPage.form.submit}
-            </button>
-          </form>
-          <div id="rfq-success" class="rfq-success" hidden>
-            <strong>{t.contactPage.form.successTitle}</strong>
-            <p>{t.contactPage.form.successMsg}</p>
+            {t.contactPage.offices.map((office) => (
+              <div class="wa-info-grid">
+                <a href={`tel:${office.phone.replace(/\s+/g, '')}`} class="wa-info-item" dir="ltr">
+                  <span class="wa-icon-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <span>{office.phone}</span>
+                </a>
+
+                <div class="wa-info-item">
+                  <span class="wa-icon-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </span>
+                  <div class="wa-email-stack">
+                    <a href={`mailto:${office.email}`}>{office.email}</a>
+                    <a href={`mailto:${office.generalEmail}`}>{office.generalEmail}</a>
+                  </div>
+                </div>
+
+                <a
+                  href={`https://${office.website}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="wa-info-item"
+                >
+                  <span class="wa-icon-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                  </span>
+                  <span>{office.website}</span>
+                </a>
+
+                <div class="wa-info-item">
+                  <span class="wa-icon-badge" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <span>{office.address}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="wa-card-footer">
+            <span class="office-hours">{t.contactPage.offices[0].hours}</span>
+            <a
+              href={`https://wa.me/${t.contactPage.whatsappNumber}?text=${encodeURIComponent(t.contactPage.whatsappPrefill)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42ZM12.07 21.84h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.7.97.99-3.6-.24-.37a9.88 9.88 0 0 1-1.52-5.28c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.9a9.85 9.85 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.95 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+              </svg>
+              <span>{t.contactPage.whatsappLabel}</span>
+            </a>
           </div>
         </div>
       </div>
@@ -331,13 +350,39 @@ const t = getTranslations(lang);
 </BaseLayout>
 
 <script>
-  const form = document.getElementById("rfq-form") as HTMLFormElement | null;
-  const success = document.getElementById("rfq-success");
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    form.hidden = true;
-    if (success) success.hidden = false;
-  });
+  const waStatus = document.getElementById("wa-status");
+  const waStatusText = document.getElementById("wa-status-text");
+
+  const updateUaeSupportStatus = () => {
+    if (!waStatus || !waStatusText) return;
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Dubai",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+
+    const getPart = (type: string) =>
+      parts.find((p) => p.type === type)?.value ?? "";
+    const weekday = getPart("weekday");
+    const hour = Number(getPart("hour"));
+    const minute = getPart("minute");
+
+    const openDays = ["Sun", "Mon", "Tue", "Wed", "Thu"];
+    const isOnline = openDays.includes(weekday) && hour >= 8 && hour < 18;
+    const label = isOnline
+      ? waStatus.getAttribute("data-online")
+      : waStatus.getAttribute("data-offline");
+    const uaeSuffix = waStatus.getAttribute("data-uae") ?? "UAE";
+
+    waStatus.classList.toggle("is-offline", !isOnline);
+    waStatusText.textContent = `${label} · ${String(hour).padStart(2, "0")}:${minute} ${uaeSuffix}`;
+  };
+
+  updateUaeSupportStatus();
+  setInterval(updateUaeSupportStatus, 30000);
 
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -365,7 +410,7 @@ const t = getTranslations(lang);
     min-height: 540px;
     display: flex;
     align-items: center;
-    background: #000000;
+    background: #060a14;
     color: var(--white);
     overflow: hidden;
   }
@@ -417,18 +462,18 @@ const t = getTranslations(lang);
     inset: 0;
     background: linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.86) 0%,
-      rgba(0, 0, 0, 0.62) 55%,
-      rgba(0, 0, 0, 0.35) 100%
+      rgba(6, 10, 20, 0.88) 0%,
+      rgba(6, 10, 20, 0.65) 55%,
+      rgba(6, 10, 20, 0.35) 100%
     );
   }
 
   html[dir="rtl"] .hero-overlay {
     background: linear-gradient(
       270deg,
-      rgba(0, 0, 0, 0.86) 0%,
-      rgba(0, 0, 0, 0.62) 55%,
-      rgba(0, 0, 0, 0.35) 100%
+      rgba(6, 10, 20, 0.88) 0%,
+      rgba(6, 10, 20, 0.65) 55%,
+      rgba(6, 10, 20, 0.35) 100%
     );
   }
 
@@ -587,7 +632,7 @@ const t = getTranslations(lang);
     position: absolute;
     top: 1rem;
     inset-inline-start: 1rem;
-    background: rgba(29, 29, 31, 0.78);
+    background: rgba(6, 10, 20, 0.82);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: var(--white);
@@ -595,7 +640,7 @@ const t = getTranslations(lang);
     font-weight: 600;
     padding: 0.35rem 0.75rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(43, 140, 255, 0.32);
   }
 
   .division-body {
@@ -656,9 +701,9 @@ const t = getTranslations(lang);
 
   .cat-code {
     font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
+    font-weight: 700;
+    color: var(--brand-red);
+    background: var(--brand-red-soft);
     padding: 0.22rem 0.6rem;
     border-radius: var(--radius-pill);
   }
@@ -749,9 +794,9 @@ const t = getTranslations(lang);
   .step-num {
     font-size: 0.8rem;
     font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 0.28rem 0.6rem;
+    color: var(--white);
+    background: var(--accent);
+    padding: 0.28rem 0.65rem;
     border-radius: var(--radius-pill);
     flex-shrink: 0;
   }
@@ -800,7 +845,7 @@ const t = getTranslations(lang);
     align-items: center;
     gap: 0.6rem;
     background: var(--bg-dark-elevated);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(43, 140, 255, 0.16);
     padding: 0.85rem 1rem;
     border-radius: var(--radius-sm);
     font-weight: 500;
@@ -860,8 +905,8 @@ const t = getTranslations(lang);
     display: inline-block;
     font-size: 0.76rem;
     font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
+    color: var(--brand-red);
+    background: var(--brand-red-soft);
     padding: 0.35rem 0.9rem;
     border-radius: var(--radius-pill);
     margin-bottom: 1rem;
@@ -880,22 +925,168 @@ const t = getTranslations(lang);
     font-size: 0.98rem;
   }
 
-  /* Contact & RFQ */
-  .contact-layout[hidden] {
-    display: none;
+  /* Contact & WhatsApp */
+  .contact-single {
+    max-width: 700px;
+    margin-inline: auto;
   }
 
-  .contact-layout {
+  .centered {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .wa-card {
+    background: var(--white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .wa-card-accent {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #0057b8 0%, #2b8cff 65%, #d9251d 100%);
+  }
+
+  .wa-card-body {
+    padding: 2rem 2.25rem;
+  }
+
+  .wa-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .contact-lead {
+    padding-inline-start: 0.9rem;
+    border-inline-start: 3px solid var(--brand-red);
+  }
+
+  .contact-lead h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .contact-lead span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .wa-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.78rem;
+    border-radius: var(--radius-pill);
+    background: rgba(22, 163, 74, 0.1);
+    color: #15803d;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .wa-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
+  }
+
+  .wa-status.is-offline {
+    background: rgba(107, 114, 128, 0.12);
+    color: var(--text-secondary);
+  }
+
+  .wa-status.is-offline .wa-dot {
+    background: #9ca3af;
+  }
+
+  .wa-info-grid {
     display: grid;
-    grid-template-columns: 1fr 1.35fr;
-    gap: 2rem;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
   }
 
-  .offices-col {
+  .wa-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: color 0.15s ease;
+  }
+
+  a.wa-info-item:hover,
+  .wa-email-stack a:hover {
+    color: var(--accent);
+  }
+
+  .wa-email-stack {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 0.15rem;
+  }
+
+  .wa-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .wa-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 2.25rem;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .btn-whatsapp {
+    background-color: #16a34a;
+    color: var(--white);
+    font-weight: 600;
+    padding: 0.7rem 1.45rem;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+  }
+
+  .btn-whatsapp:hover {
+    background-color: #15803d;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 640px) {
+    .wa-card-body,
+    .wa-card-footer {
+      padding: 1.5rem;
+    }
+
+    .wa-info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+    }
   }
 
   .office-card h3 {
