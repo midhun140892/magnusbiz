@@ -198,54 +198,6 @@ const t = getTranslations(lang);
     </div>
   </section>
 
-  <!-- Quality & Standards -->
-  <section class="section section-dark" id="quality">
-    <div class="container">
-      <div class="quality-grid">
-        <div class="reveal">
-          <span class="eyebrow" style="color: var(--accent-light);">
-            {t.qualityBanner.eyebrow}
-          </span>
-          <h2 class="quality-title">{t.qualityBanner.title}</h2>
-          <p class="quality-desc">{t.qualityBanner.desc}</p>
-        </div>
-        <div class="cert-grid">
-          {t.qualityBanner.certs.map((cert, idx) => (
-            <div
-              class="cert-pill reveal"
-              style={`--reveal-delay: ${idx * 60}ms;`}
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-              >
-                <path d="M20 6L9 17l-5-5" />
-              </svg>
-              <span>{cert}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div class="spec-table-wrap reveal">
-        <table class="spec-table">
-          <tbody>
-            {t.qualityPage.tableRows.map((row) => (
-              <tr>
-                <th>{row.category}</th>
-                <td>{row.standard}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
   <!-- Contact & RFQ -->
   <section class="section section-alt" id="contact">
     <div class="container">
