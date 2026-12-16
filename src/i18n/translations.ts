@@ -11,7 +11,7 @@ export const translations = {
       companyName: 'Magnus Enterprise FZE',
       shortName: 'Magnus Enterprise',
       tagline: 'Storage Tanks, Fuel Systems, Piping & Oilfield Supply — UAE',
-      location: 'Ajman, United Arab Emirates',
+      location: 'United Arab Emirates',
     },
     nav: {
       home: 'Home',
@@ -23,17 +23,17 @@ export const translations = {
       getQuote: 'Get Quote',
     },
     hero: {
-      eyebrow: 'Ajman, United Arab Emirates',
+      eyebrow: 'Serving Across the UAE',
       title: 'Fuel Systems, Storage Tanks & Oilfield Supply',
       subtitle:
         'Storage tanks, fuel filling stations, generator fuel systems, HDPE double-wall piping, and oilfield steel products across the UAE.',
       ctaPrimary: 'Contact Us',
       ctaSecondary: 'Our Capabilities',
       stats: [
+        { value: '15+', label: 'Years Serving UAE' },
         { value: 'Tanks', label: 'Storage & Fabrication' },
         { value: 'Fuel', label: 'Stations & Generators' },
-        { value: 'HDPE', label: 'Double-Wall Piping' },
-        { value: 'Oilfield', label: 'Equipment & Steel' },
+        { value: 'HDPE & Steel', label: 'Piping & Oilfield' },
       ],
     },
     divisions: {
@@ -174,8 +174,8 @@ export const translations = {
       },
       offices: [
         {
-          city: 'Ajman, United Arab Emirates',
-          address: 'P.O. Box: 932, Ajman, United Arab Emirates',
+          city: 'United Arab Emirates',
+          address: 'P.O. Box: 932, United Arab Emirates',
           phone: '+971 56 186 6259',
           email: 'anilks@magnusbiz.com',
           generalEmail: 'info@magnusbiz.com',
@@ -212,7 +212,7 @@ export const translations = {
       divisions: 'Divisions',
       contact: 'UAE Office',
       rights: '© 2026 Magnus Enterprise FZE.',
-      icv: 'Ajman, United Arab Emirates',
+      icv: 'Serving Across the UAE',
       madeIn: 'Made with ❤️ from Australia 🇦🇺',
     },
   },
@@ -221,7 +221,7 @@ export const translations = {
       companyName: 'ماجنوس إنتربرايز م.ح',
       shortName: 'ماجنوس إنتربرايز',
       tagline: 'خزانات الوقود، أنظمة المحطات، تصنيع المعادن ومعدات النفط — الإمارات',
-      location: 'عجمان، الإمارات العربية المتحدة',
+      location: 'الإمارات العربية المتحدة',
     },
     nav: {
       home: 'الرئيسية',
@@ -233,17 +233,17 @@ export const translations = {
       getQuote: 'تواصل معنا',
     },
     hero: {
-      eyebrow: 'عجمان، الإمارات العربية المتحدة',
+      eyebrow: 'نخدم جميع أنحاء الإمارات',
       title: 'أنظمة الوقود، خزانات التخزين ومعدات النفط',
       subtitle:
         'تصنيع الخزانات والمعادن، محطات الوقود وأعمال الأنابيب، أنظمة وقود المولدات، أنابيب HDPE مزدوجة الجدار ومنتجات الصلب.',
       ctaPrimary: 'تواصل معنا',
       ctaSecondary: 'قدراتنا',
       stats: [
+        { value: '+15', label: 'عاماً في خدمة الإمارات' },
         { value: 'خزانات', label: 'تخزين وتصنيع معادن' },
         { value: 'وقود', label: 'محطات ومولدات' },
-        { value: 'HDPE', label: 'أنابيب مزدوجة الجدار' },
-        { value: 'النفط', label: 'معدات ومنتجات صلب' },
+        { value: 'HDPE وصلب', label: 'أنابيب ومعدات النفط' },
       ],
     },
     divisions: {
@@ -384,8 +384,8 @@ export const translations = {
       },
       offices: [
         {
-          city: 'عجمان، الإمارات العربية المتحدة',
-          address: 'ص.ب: 932، عجمان، الإمارات العربية المتحدة',
+          city: 'الإمارات العربية المتحدة',
+          address: 'ص.ب: 932، الإمارات العربية المتحدة',
           phone: '+971 56 186 6259',
           email: 'anilks@magnusbiz.com',
           generalEmail: 'info@magnusbiz.com',
@@ -422,7 +422,7 @@ export const translations = {
       divisions: 'الأقسام',
       contact: 'مكتب الإمارات',
       rights: '© 2026 ماجنوس إنتربرايز م.ح.',
-      icv: 'عجمان، الإمارات العربية المتحدة',
+      icv: 'نخدم جميع أنحاء الإمارات',
       madeIn: 'صُنع بكل ❤️ من أستراليا 🇦🇺',
     },
   },
